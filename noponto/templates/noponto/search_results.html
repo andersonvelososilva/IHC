@@ -1,0 +1,53 @@
+{% extends 'noponto/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="results-page" style="padding: 100px 0; min-height: 80vh;">
+    <div class="container">
+        <div class="results-header" style="margin-bottom: 40px;">
+            <h2>Resultados da busca: <span class="text-highlight">{{ origin }} &rarr; {{ destination }}</span></h2>
+            <p style="color: var(--light-text);">Data: {{ date|default:"Hoje" }}</p>
+        </div>
+
+        {% if results %}
+        <div class="results-list" style="display: grid; gap: 20px;">
+            {% for horario in results %}
+            <div class="result-card"
+                style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;">
+                <div class="bus-info">
+                    <h4 style="font-size: 1.2rem; color: var(--secondary-color);">{{ horario.linha.nome }} ({{
+                        horario.linha.codigo }})</h4>
+                    <p style="color: var(--light-text); font-size: 0.9rem;">Veículo: {{ horario.onibus.modelo }} - N° {{
+                        horario.onibus.numero_veiculo }}</p>
+                </div>
+                <div class="time-info text-center">
+                    <div style="font-size: 1.5rem; font-weight: 700;">{{ horario.horario_saida|time:"H:i" }}</div>
+                    <div style="color: var(--light-text); font-size: 0.8rem;">Saída</div>
+                </div>
+                <div class="duration text-center" style="color: #ccc;">
+                    <i class="fas fa-long-arrow-alt-right" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="time-info text-center">
+                    <div style="font-size: 1.5rem; font-weight: 700;">{{ horario.horario_chegada|time:"H:i" }}</div>
+                    <div style="color: var(--light-text); font-size: 0.8rem;">Chegada</div>
+                </div>
+                <div class="price-info text-right">
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--text-color);">R$ {{
+                        horario.linha.tarifa }}</div>
+                    <button class="btn btn-primary" style="margin-top: 10px; width: 100%;">Reservar</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results text-center" style="padding: 60px; background: white; border-radius: 12px;">
+            <i class="fas fa-bus-alt" style="font-size: 4rem; color: #eee; margin-bottom: 20px;"></i>
+            <h3>Nenhum ônibus encontrado</h3>
+            <p style="color: var(--light-text);">Tente buscar por outras cidades ou datas.</p>
+            <a href="{% url 'index' %}" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Voltar
+                ao início</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
