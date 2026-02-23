@@ -1,0 +1,171 @@
+/* Accessibility Styles */
+
+:root {
+    --access-menu-bg: #fff;
+    --access-menu-text: #333;
+    --access-menu-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    --access-btn-hover: #f0f0f0;
+    --font-scale: 1;
+}
+
+/* Theme Variables */
+body.dark-mode {
+    --bg-light: #121212;
+    --white: #1e1e1e;
+    --text-color: #e0e0e0;
+    --light-text: #b0b0b0;
+    --navbar-bg: #1e1e1e;
+    --footer-bg: #000000;
+    --access-menu-bg: #1e1e1e;
+    --access-menu-text: #fff;
+    --access-btn-hover: #333;
+    --border-color: #444;
+}
+
+body.high-contrast {
+    --bg-light: #000;
+    --white: #000;
+    --text-color: #fff;
+    --light-text: #fff;
+    --primary-color: #ff0;
+    --secondary-color: #0ff;
+    --navbar-bg: #000;
+    --footer-bg: #000;
+    --access-menu-bg: #000;
+    --access-menu-text: #fff;
+    --access-btn-hover: #ff0;
+    --border-color: #fff;
+}
+
+/* Base Overrides for Themes */
+body.dark-mode, body.high-contrast {
+    background-color: var(--bg-light);
+    color: var(--text-color);
+}
+
+body.dark-mode .navbar, body.dark-mode .footer, body.dark-mode .features, body.dark-mode .trust-bar,
+body.high-contrast .navbar, body.high-contrast .footer, body.high-contrast .features, body.high-contrast .trust-bar {
+    background: var(--white);
+    border-color: var(--border-color, #eee);
+}
+
+/* Font Scaling */
+body {
+    font-size: calc(1rem * var(--font-scale)) !important;
+}
+
+/* Floating Accessibility Menu */
+.access-menu-container {
+    position: fixed;
+    right: 20px;
+    bottom: 100px; /* Above VLibras */
+    z-index: 9999;
+}
+
+.access-trigger {
+    width: 60px;
+    height: 60px;
+    background-color: var(--secondary-color, #007bff);
+    color: #fff;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    box-shadow: var(--access-menu-shadow);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.access-trigger:hover {
+    transform: scale(1.1);
+}
+
+.access-panel {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 250px;
+    background: var(--access-menu-bg);
+    color: var(--access-menu-text);
+    border-radius: 12px;
+    box-shadow: var(--access-menu-shadow);
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.access-panel.active {
+    display: flex;
+}
+
+.access-panel h3 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.access-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.access-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.access-btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.access-btn {
+    padding: 10px;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.access-btn:hover, .access-btn:focus {
+    background: var(--access-btn-hover);
+    outline: 3px solid var(--primary-color);
+}
+
+.access-btn.full {
+    grid-column: span 2;
+}
+
+/* Skip Link */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 10px 20px;
+    z-index: 10001;
+    transition: top 0.3s;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Visibility Focus */
+:focus {
+    outline: 3px solid var(--primary-color) !important;
+    outline-offset: 2px;
+}
